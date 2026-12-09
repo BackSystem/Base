@@ -12,6 +12,10 @@ services:
     doctrine.orm.naming_strategy.camel_case:
         class: 'BackSystem\Base\Orm\NamingStrategy\CamelCaseNamingStrategy'
 
+    BackSystem\Base\Orm\Schema\DefaultNamespaceSchemaManagerFactory:
+        decorates: 'doctrine.dbal.default_schema_manager_factory'
+        arguments: [ '@.inner' ]
+
     BackSystem\Base\Orm\Subscriber\DoctrineMetadataQuotingSubscriber:
         tags:
             - { name: 'doctrine.event_listener', event: 'loadClassMetadata' }
